@@ -1,0 +1,5 @@
+SSM开发指的是基于springMVC springframework mybatis进行开发
+IoC（控制反转）：对象的创建和管理不再由业务代码自己负责，而是交给 Spring 容器。比如 LoginController 不用自己 new StaffServiceImpl()，Spring 会创建并管理这些对象（也叫 Bean）。
+DI（依赖注入）：Spring 把一个对象需要的依赖交给它使用，是实现 IoC 的常见方式。比如 LoginController 需要 StaffService，Spring 会找到实现了它的 StaffServiceImpl，并注入进去：
+@Autowired
+private StaffService staffService;

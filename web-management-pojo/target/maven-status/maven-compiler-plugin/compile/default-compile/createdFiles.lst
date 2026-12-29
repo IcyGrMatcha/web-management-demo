@@ -1,0 +1,15 @@
+com\springboot\pojo\OperateLog.class
+com\springboot\pojo\Result.class
+com\springboot\pojo\LoginRequest.class
+com\springboot\pojo\StaffQueryDTO.class
+com\springboot\pojo\Clazz.class
+com\springboot\pojo\ClazzQueryDTO.class
+com\springboot\pojo\PageResult.class
+com\springboot\pojo\JobOption.class
+com\springboot\pojo\StudentQueryDTO.class
+com\springboot\pojo\StuCountData.class
+com\springboot\pojo\Dept.class
+com\springboot\pojo\StaffExpr.class
+com\springboot\pojo\LoginInfo.class
+com\springboot\pojo\Staff.class
+com\springboot\pojo\Student.class

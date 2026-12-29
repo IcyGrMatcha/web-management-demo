@@ -1,0 +1,8 @@
+MVC 是 Model–View–Controller 的缩写，是一种组织 Web 程序的方式：
+
+1.Model（模型）：数据和业务相关部分，比如员工信息、查询和登录逻辑。
+2.View（视图）：展示结果。传统项目常是网页；你的接口项目通常返回 JSON。
+3.Controller（控制器）：接收 HTTP 请求、调用业务逻辑，再返回结果。比如你的 LoginController。
+在 Spring MVC 的请求流程里，大致是：
+请求 → Filter → Spring MVC → Interceptor → Controller → Service → 数据库
+所以 Filter 在 Spring MVC 外层；Interceptor 则在 Spring MVC 处理请求的过程中拦截 Controller。

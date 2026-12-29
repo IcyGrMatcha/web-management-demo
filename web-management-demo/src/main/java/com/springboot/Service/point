@@ -1,0 +1,42 @@
+service实现层
+
+关于事务管理
+
+1. 事务是什么
+事务是把多个数据库操作作为一个整体执行：要么全部成功提交，要么发生错误时全部回滚，避免数据只写入一部分。
+例如新增员工时，同时插入 staff 和 staff_expr。两步属于同一个业务操作，通常应放在同一个事务中。
+
+2. Spring 中如何开启事务
+在 Service 层的业务方法上使用 @Transactional：
+
+@Transactional
+public void insert(Staff staff) {
+    // 插入 staff，并将生成的 staff.id 设置到每条经历的 staffId
+    staffMapper.insert(staff);
+    staffExprMapper.insertBatch(staff.getExprList());
+}
+
+Spring Boot 项目通常已通过依赖自动配置事务管理；如果 @Transactional 不生效，检查项目是否包含 Spring 的事务相关依赖、数据访问是否使用 Spring 管理的事务，以及方法是否通过 Spring Bean 调用。
+
+3. 提交与回滚
+- 方法正常执行结束：事务提交。
+- 默认情况下，未捕获的 RuntimeException 或 Error 会触发回滚。
+- 默认情况下，受检异常（非 RuntimeException）不会自动触发回滚；需要时可指定 rollbackFor，例如 @Transactional(rollbackFor = Exception.class)。
+- 不要捕获异常后静默忽略，否则 Spring 可能认为方法成功并提交。应重新抛出异常，或按业务规则明确标记回滚。
+
+4. 常见属性
+- propagation：传播行为，决定当前方法加入已有事务还是创建新事务。默认 REQUIRED：有事务就加入，没有则新建。一般先使用默认值。
+- isolation：隔离级别，控制并发事务之间的数据可见性。数据库默认隔离级别通常足够，不要在不了解并发问题时随意修改。
+- timeout：事务超时时间；仅在业务确实需要时配置。
+- readOnly：只读事务提示，可用于纯查询操作；不要用在需要写数据库的方法上。
+
+5. 使用时容易踩的坑
+- 通常把事务加在 Service 的 public 业务方法上，而不是 Controller 或 Mapper 上。
+- 同一个类中通过 this 调用另一个 @Transactional 方法，可能绕过 Spring 代理，导致注解不生效。
+- 异常若被捕获并吞掉，事务可能不会回滚。
+- 不要把耗时的网络请求、文件操作等长时间工作随意包进数据库事务，否则会长时间占用数据库连接和锁。
+- 事务只覆盖参与同一个 Spring 数据源事务的数据库操作；外部服务调用不会因数据库回滚而自动撤销。
+
+6. 与日志、行为追踪的关系
+同一业务必须一起成功或失败的数据（如员工和员工经历）应放在同一个事务里。
+日志是否与业务一起回滚取决于需求：审计记录若必须与业务结果一致，可放在同一事务；若要求业务回滚后仍保留失败记录，则应设计为独立事务或在事务完成后记录，并明确处理重复、失败等情况。不要为了“功能独立”就默认给每个操作新建事务。

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--用来寻找SQL方式文件-->
+<mapper namespace="com.springboot.mapper.StaffMapper">
+    <update id="updateById">
+        update staff
+        <set>
+            <if test="name != null">name = #{name},</if>
+            <if test="username != null">username = #{username},</if>
+            <if test="account != null">account = #{account},</if>
+            <if test="gender != null">gender = #{gender},</if>
+            <if test="nativePlace != null">native_place = #{nativePlace},</if>
+            <if test="department != null">department = #{department},</if>
+            <if test="salary != null">salary = #{salary},</if>
+            <if test="image != null">image = #{image},</if>
+            <if test="entryDate != null">entry_date = #{entryDate},</if>
+            update_date = #{updateDate},
+            <if test="deptId != null">dept_id = #{deptId},</if>
+        </set>
+        where id = #{id}
+    </update>
+    <!--    通过xml映射的方式定义SQL语句-->
+    <!--    resultType:查询返回的单条记录所封装的类型-->
+    <select id = "page" resultType="com.springboot.pojo.Staff">
+        select s.*,d.name deptName from staff s left join dept d on s.dept_id = d.id
+--         动态SQL
+        <where>
+            <if test = "name != null and name != ''">
+                and s.name like concat ('%',#{name},'%')
+            </if>
+            <if test = "gender != null">
+                and s.gender = #{gender}
+            </if>
+            <if test = "begin != null">
+                and s.entry_date &gt;= #{begin}
+--                 传给 MySQL 的 SQL 就是 s.entry_date >= ? 和 s.entry_date 小于等于 ?
+            </if>
+            <if test = "end != null">
+                and s.entry_date &lt;= #{end}
+            </if>
+        </where>
+        order by s.id asc
+    </select>
+
+
+    <insert id = 'insert' useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        insert into staff (id,name,username,account,gender,native_place,department,salary,image,entry_date,create_date,update_date,dept_id)
+        values (#{id},#{name},#{username},#{account},#{gender},#{nativePlace},#{department},#{salary},#{image},#{entryDate},#{createDate},#{updateDate},#{deptId})
+    </insert>
+
+    <delete id = "deleteByIds">
+        delete  from staff where id in
+        <!-- 遍历传入的 ids 集合：每个元素暂存为 id，并用逗号分隔，生成 IN 条件中的参数列表 -->
+        <foreach collection="ids" item="id" separator="," open="(" close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="listById" resultType="com.springboot.pojo.Staff">
+        select * from staff where id = #{id}
+    </select>
+    <select id="list" resultType="com.springboot.pojo.Staff">
+        select * from staff
+    </select>
+    <select id="countStaWorkData" resultType="java.util.Map">
+        select d.name deptName,count(s.dept_id) num from dept d left join staff s on d.id = s.dept_id group by d.id,d.name order by num desc
+    </select>
+    <select id="selectByUserNameAndPassword" resultType="com.springboot.pojo.Staff">
+        select s.id,s.name,s.username from staff s join staff_pswd sp on s.id = sp.staff_id
+        where s.username = #{username} and sp.password = #{password}
+    </select>
+</mapper>

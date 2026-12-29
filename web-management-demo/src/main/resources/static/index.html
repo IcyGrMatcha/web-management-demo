@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff7fa">
+  <title>Staffy 管理系统</title>
+  <link rel="icon" type="image/png" sizes="96x96" href="/images/favicon.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main id="login-screen" class="login-screen" aria-label="Staffy 登录">
+    <section class="login-visual">
+      <div class="login-image-credit">TAFFY · STAFFY WORKSPACE</div>
+      <div class="login-visual-copy">
+        <span class="login-kicker">A LITTLE MORE HUMAN, A LITTLE MORE STAFFY</span>
+        <h1>让每一份努力，<br>都被好好看见。</h1>
+        <p>把团队管理，变得轻松一点。</p>
+        <span class="login-visual-line"></span>
+        <span class="login-visual-caption">Staffy · People &amp; Learning Management</span>
+      </div>
+    </section>
+    <section class="login-form-side">
+      <div class="login-form-wrap">
+        <a class="brand login-brand" href="/" aria-label="Staffy">
+          <span class="brand-mark">S</span>
+          <span><strong>Staffy</strong><small>管理系统</small></span>
+        </a>
+        <div class="login-welcome">
+          <span class="eyebrow">WELCOME BACK</span>
+          <h2>欢迎回来</h2>
+          <p>登录你的工作空间，继续今天的管理工作。</p>
+        </div>
+        <div id="login-message" class="login-message" role="alert" hidden></div>
+        <form id="login-form" class="login-form" novalidate>
+          <div class="login-field">
+            <label for="login-username">用户名</label>
+            <div class="login-input-wrap"><span aria-hidden="true">♙</span><input id="login-username" name="username" autocomplete="username" placeholder="请输入用户名" required></div>
+          </div>
+          <div class="login-field">
+            <label for="login-password">密码</label>
+            <div class="login-input-wrap"><span aria-hidden="true">⌑</span><input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="请输入密码" required><button type="button" class="password-toggle" data-action="toggle-password" aria-label="显示密码">显示</button></div>
+          </div>
+          <div class="login-form-options">
+            <label class="remember-option"><input id="remember-username" type="checkbox"><span>记住用户名</span></label>
+            <span class="login-security">安全连接 · 本地工作空间</span>
+          </div>
+          <button id="login-submit" class="login-submit" type="submit"><span>登录工作空间</span><span aria-hidden="true">→</span></button>
+        </form>
+        <div class="login-footer"><span class="login-footer-dot"></span>Staffy 管理系统 <span>·</span> 让管理更有温度</div>
+      </div>
+    </section>
+  </main>
+
+  <div id="app-shell" class="app-shell" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="#" data-view="dashboard" aria-label="Staffy 首页">
+        <span class="brand-mark">S</span>
+        <span><strong>Staffy</strong><small>管理系统</small></span>
+      </a>
+      <div class="workspace-label">工作空间</div>
+      <nav class="navigation" aria-label="主导航">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">⌂</span><span>工作概览</span></button>
+        <div class="nav-caption">业务管理</div>
+        <button class="nav-item" data-view="staff"><span class="nav-icon">♙</span><span>员工管理</span><span class="nav-arrow">›</span></button>
+        <button class="nav-item" data-view="students"><span class="nav-icon">♧</span><span>学员管理</span><span class="nav-arrow">›</span></button>
+        <button class="nav-item" data-view="classes"><span class="nav-icon">▦</span><span>班级管理</span></button>
+        <button class="nav-item" data-view="departments"><span class="nav-icon">⌘</span><span>部门管理</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <span class="help-sparkle">✦</span>
+          <strong>开发练习模式</strong>
+          <p>页面数据来自当前 Spring Boot 接口，不使用演示假数据。</p>
+        </div>
+        <div class="sidebar-user">
+          <span class="avatar avatar-small">S</span>
+          <span><strong>Staffy 管理员</strong><small>本地管理工作台</small></span>
+          <span class="online-dot"></span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>工作空间</span><span class="crumb-separator">/</span><strong id="breadcrumb-current">工作概览</strong></div>
+        <div class="topbar-actions">
+          <span class="connection-indicator"><i></i><span>同源 API</span></span>
+          <button class="icon-button" id="refresh-button" title="刷新当前数据" aria-label="刷新当前数据">↻</button>
+          <span class="topbar-date" id="today-label"></span>
+          <span id="active-user-name" class="active-user-name"></span>
+          <span class="avatar">S</span>
+          <button class="logout-button" data-action="logout" type="button">退出登录</button>
+        </div>
+      </header>
+      <section id="app-content" class="content" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+  <div id="modal-root"></div>
+  <script type="module" src="/app.js?v=class-crud"></script>
+</body>
+</html>

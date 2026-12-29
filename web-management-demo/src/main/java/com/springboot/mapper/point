@@ -1,0 +1,12 @@
+mapper数据层
+
+数据层所获取的数据库里面的成员变量名如果和项目实体类里面定义的一样在输出的json格式中会自动封装
+不一样则需要方法来实现
+1.手动结果映射
+@Results({
+     @Result(column = "create_date",property = "createDate")
+})
+2.起别名
+3.开启驼峰命名
+
+

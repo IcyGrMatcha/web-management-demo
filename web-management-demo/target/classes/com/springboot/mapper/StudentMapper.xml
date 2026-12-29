@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.springboot.mapper.StudentMapper">
+    <insert id="insert">
+        insert into student (id, name, no, gender, phone, address, degree, graduation_date, create_time, update_time, class_id)
+        values (#{id},#{name},#{no},#{gender},#{phone},#{address},#{degree},#{graduationDate},#{createTime},#{updateTime},#{classId})
+    </insert>
+
+    <update id="updateById">
+        update student
+        <set>
+            <if test="name != null">name = #{name},</if>
+            <if test="no != null">no = #{no},</if>
+            <if test="gender != null">gender = #{gender},</if>
+            <if test="phone != null">phone = #{phone},</if>
+            <if test="address != null">address = #{address},</if>
+            <if test="degree != null">degree = #{degree},</if>
+            <if test="graduationDate != null">graduation_date = #{graduationDate},</if>
+            update_time = #{updateTime},
+            <if test="classId != null">class_id = #{classId},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteByStudentIds">
+        delete from student where id in
+        <foreach collection="ids" item="id" separator="," open="(" close=")">
+            #{id}
+        </foreach>
+    </delete>
+    <update id="setClassIdToZeroByClassIds">
+        update student
+        set class_id = 0
+        where class_id in
+        <foreach collection="ids" item="id" separator="," open="(" close=")">
+            #{id}
+        </foreach>
+    </update>
+    <select id="page" resultType="com.springboot.pojo.Student">
+        select s.*,c.name clazzName from student s left join clazz c on s.class_id = c.id
+        <where>
+            <if test ="name != null and name != ''">
+                and s.name like concat('%',#{name},'%')
+            </if>
+            <if test="gender != null">
+                and s.gender = #{gender}
+            </if>
+            <if test="classId != null">
+                and s.class_id = #{classId}
+            </if>
+            <if test="begin != null">
+                and s.graduation_date &gt;= #{begin}
+            </if>
+            <if test="end != null">
+                and s.graduation_date &lt;= #{end}
+            </if>
+        </where>
+        order by s.update_time desc
+    </select>
+    <select id="selectById" resultType="com.springboot.pojo.Student">
+        select * from student where id = #{id}
+    </select>
+</mapper>
